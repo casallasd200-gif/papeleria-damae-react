@@ -1,0 +1,165 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f4f6f9;
+  color: #333;
+}
+
+.pagina {
+  max-width: 1100px;
+  margin: auto;
+  padding: 25px;
+}
+
+.encabezado {
+  background-color: #183b70;
+  color: white;
+  padding: 25px;
+  border-radius: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.encabezado h1 {
+  margin: 0;
+}
+
+.encabezado p {
+  margin-bottom: 0;
+}
+
+.boton-carrito {
+  padding: 12px 18px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.buscador,
+.categorias,
+.productos {
+  background-color: white;
+  margin-top: 25px;
+  padding: 25px;
+  border-radius: 12px;
+}
+
+.buscador input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+.lista-categorias {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.lista-categorias button {
+  background-color: #e8eef7;
+  color: #183b70;
+  border: none;
+  padding: 14px 25px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.lista-productos {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.tarjeta-producto {
+  background-color: #f4f6f9;
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+  border: 1px solid #e0e5ed;
+}
+
+.imagen-producto {
+  font-size: 55px;
+  margin-bottom: 10px;
+}
+
+.tarjeta-producto h3 {
+  color: #183b70;
+}
+
+.tarjeta-producto span {
+  font-weight: bold;
+  color: #183b70;
+}
+
+.boton-agregar {
+  margin-top: 12px;
+  background-color: #183b70;
+  color: white;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.boton-agregar:hover {
+  background-color: #24539a;
+}
+
+@media (max-width: 700px) {
+  .lista-productos {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Categoría seleccionada */
+.lista-categorias button.categoria-activa {
+  background-color: #183b70;
+  color: white;
+}
+
+/* Panel del carrito */
+.carrito-panel {
+  background-color: white;
+  margin-top: 25px;
+  padding: 25px;
+  border-radius: 12px;
+  border: 1px solid #e0e5ed;
+}
+
+.lista-carrito {
+  list-style: none;
+  padding: 0;
+}
+
+.lista-carrito li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #e0e5ed;
+}
+
+/* Botón para quitar productos */
+.boton-quitar {
+  background-color: #a83232;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.boton-quitar:hover {
+  background-color: #812424;
+}
