@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import './App.css';
 
@@ -63,7 +62,6 @@ const productos = [
 ];
 
 function App() {
-
   // Estados de la aplicación
   const [busqueda, setBusqueda] = useState('');
   const [categoriaSeleccionada, setCategoriaSeleccionada] = useState('Todas');
@@ -78,37 +76,34 @@ function App() {
 
   // Agregar productos al carrito
   const agregarAlCarrito = (producto) => {
-  setCarrito((carritoActual) => {
-
-    const productoExistente = carritoActual.find(
-      (item) => item.id === producto.id
-    );
-
-    let nuevoCarrito;
-
-    if (productoExistente) {
-      nuevoCarrito = carritoActual.map((item) =>
-        item.id === producto.id
-          ? { ...item, cantidad: item.cantidad + 1 }
-          : item
+    setCarrito((carritoActual) => {
+      const productoExistente = carritoActual.find(
+        (item) => item.id === producto.id
       );
-    } else {
-      nuevoCarrito = [
+
+      if (productoExistente) {
+        return carritoActual.map((item) =>
+          item.id === producto.id
+            ? { ...item, cantidad: item.cantidad + 1 }
+            : item
+        );
+      }
+
+      return [
         ...carritoActual,
         { ...producto, cantidad: 1 }
       ];
-    }
+    });
 
-    console.log('Carrito actualizado:', nuevoCarrito);
-
-    return nuevoCarrito;
-  });
-};
+    // Mostrar el carrito automáticamente al agregar un producto
+    setMostrarCarrito(true);
+  };
 
   // Filtrar productos por nombre y categoría
   const productosFiltrados = productos.filter((producto) => {
-    const coincideBusqueda =
-      producto.nombre.toLowerCase().includes(busqueda.toLowerCase());
+    const coincideBusqueda = producto.nombre
+      .toLowerCase()
+      .includes(busqueda.toLowerCase());
 
     const coincideCategoria =
       categoriaSeleccionada === 'Todas' ||
@@ -127,6 +122,7 @@ function App() {
   return (
     <div className="pagina">
 
+      {/* Encabezado */}
       <header className="encabezado">
         <div>
           <h1>Papelería DAMAE</h1>
@@ -137,16 +133,11 @@ function App() {
           className="boton-carrito"
           onClick={() => setMostrarCarrito(!mostrarCarrito)}
         >
-          Mi carrito PRUEBA ({cantidadCarrito})
-        
+          Mi carrito ({cantidadCarrito})
         </button>
-        <p>
-  Prueba: {carrito.length} productos diferentes /
-  {cantidadCarrito} unidades en total
-</p>
       </header>
 
-  {/* Carrito de compras */}
+      {/* Carrito de compras */}
       {mostrarCarrito && (
         <section className="carrito-panel">
           <h2>Mi carrito de compras</h2>
@@ -174,7 +165,7 @@ function App() {
           )}
         </section>
       )}
-      
+
       <main>
 
         {/* Buscador */}
@@ -225,8 +216,6 @@ function App() {
 
           </div>
         </section>
-
-        
 
         {/* Productos */}
         <section className="productos">
