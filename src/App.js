@@ -1,260 +1,155 @@
-import { useState } from 'react';
-import './App.css';
+import React, { useState } from "react";
+import "./App.css";
 
-// Productos de Papelería DAMAE
+// Lista de productos - Basada en el prototipo y diagrama de clases
+// Cada producto tiene: id, nombre, precio, categoria e imagen
 const productos = [
-  {
-    id: 1,
-    nombre: 'Cuaderno',
-    descripcion: 'Ideal para tus actividades académicas.',
-    categoria: 'Escolares',
-    imagen: '📓'
-  },
-  {
-    id: 2,
-    nombre: 'Lápiz',
-    descripcion: 'Un elemento esencial para escribir.',
-    categoria: 'Escolares',
-    imagen: '✏️'
-  },
-  {
-    id: 3,
-    nombre: 'Colores',
-    descripcion: 'Para darle vida a tus actividades.',
-    categoria: 'Escolares',
-    imagen: '🖍️'
-  },
-  {
-    id: 4,
-    nombre: 'Regla',
-    descripcion: 'Ideal para realizar medidas y trazos.',
-    categoria: 'Escolares',
-    imagen: '📏'
-  },
-  {
-    id: 5,
-    nombre: 'Resma de papel',
-    descripcion: 'Papel para imprimir y trabajar.',
-    categoria: 'Oficina',
-    imagen: '📄'
-  },
-  {
-    id: 6,
-    nombre: 'Grapadora',
-    descripcion: 'Para organizar documentos.',
-    categoria: 'Oficina',
-    imagen: '📎'
-  },
-  {
-    id: 7,
-    nombre: 'Tijeras',
-    descripcion: 'Útiles para cortar diferentes materiales.',
-    categoria: 'Miscelánea',
-    imagen: '✂️'
-  },
-  {
-    id: 8,
-    nombre: 'Cinta adhesiva',
-    descripcion: 'Para pegar y organizar materiales.',
-    categoria: 'Miscelánea',
-    imagen: '📦'
-  }
+  // Categoría Escolares
+  { id: 1, nombre: "Cuaderno Norma Resorte", precio: 15000, categoria: "Escolares", imagen: "📓" },
+  { id: 2, nombre: "Pack de Lápices Faber-Castell", precio: 5000, categoria: "Escolares", imagen: "✏️" },
+  { id: 3, nombre: "Marcadores Sharpie x12", precio: 12000, categoria: "Escolares", imagen: "🖊️" },
+  { id: 4, nombre: "Borrador Pelikan M-20", precio: 1000, categoria: "Escolares", imagen: "🧽" },
+  { id: 5, nombre: "Cuaderno Norma Tamaño Carta", precio: 13000, categoria: "Escolares", imagen: "📒" },
+  // Categoría Oficina
+  { id: 6, nombre: "Resaltadores Stabilo x6", precio: 18000, categoria: "Oficina", imagen: "🖍️" },
+  { id: 7, nombre: "Cinta Adhesiva", precio: 3500, categoria: "Oficina", imagen: "🧷" },
+  { id: 8, nombre: "Grapadora", precio: 22000, categoria: "Oficina", imagen: "📎" },
+  // Categoría Miscelánea
+  { id: 9, nombre: "Balaca", precio: 2500, categoria: "Miscelánea", imagen: "🎀" },
+  { id: 10, nombre: "Moña para el pelo", precio: 1800, categoria: "Miscelánea", imagen: "🎀" },
+  { id: 11, nombre: "Paquete de Cauchos para el pelo", precio: 900, categoria: "Miscelánea", imagen: "〰️" },
+  { id: 12, nombre: "Bomba / Globo", precio: 500, categoria: "Miscelánea", imagen: "🎈" },
+  { id: 13, nombre: "Stickers x12", precio: 2500, categoria: "Miscelánea", imagen: "⭐" },
+  { id: 14, nombre: "Pulsera", precio: 1500, categoria: "Miscelánea", imagen: "📿" },
+  { id: 15, nombre: "Llavero", precio: 3000, categoria: "Miscelánea", imagen: "🔑" },
+  { id: 16, nombre: "Pelota", precio: 4500, categoria: "Miscelánea", imagen: "⚽" },
 ];
 
 function App() {
-  // Estados de la aplicación
-  const [busqueda, setBusqueda] = useState('');
-  const [categoriaSeleccionada, setCategoriaSeleccionada] = useState('Todas');
+  // Estado del carrito - Guarda los productos seleccionados
   const [carrito, setCarrito] = useState([]);
+  // Estado para mostrar u ocultar el carrito
   const [mostrarCarrito, setMostrarCarrito] = useState(false);
+  // Estado del buscador - Guarda lo que escribe el cliente
+  const [busqueda, setBusqueda] = useState("");
+  // Estado de la categoria seleccionada
+  const [categoria, setCategoria] = useState("Todos");
 
-  // Contar los productos agregados al carrito
-  const cantidadCarrito = carrito.reduce(
-    (total, producto) => total + producto.cantidad,
-    0
-  );
-
-  // Agregar productos al carrito
+  // Función para agregar un producto al carrito
+  // Si ya existe, suma 1 a la cantidad. Si no existe, lo agrega con cantidad 1
   const agregarAlCarrito = (producto) => {
-    setCarrito((carritoActual) => {
-      const productoExistente = carritoActual.find(
-        (item) => item.id === producto.id
-      );
-
-      if (productoExistente) {
-        return carritoActual.map((item) =>
+    const existe = carrito.find((item) => item.id === producto.id);
+    if (existe) {
+      setCarrito(
+        carrito.map((item) =>
           item.id === producto.id
             ? { ...item, cantidad: item.cantidad + 1 }
             : item
-        );
-      }
-
-      return [
-        ...carritoActual,
-        { ...producto, cantidad: 1 }
-      ];
-    });
-
-    // Mostrar el carrito automáticamente al agregar un producto
-    setMostrarCarrito(true);
+        )
+      );
+    } else {
+      setCarrito([...carrito, { ...producto, cantidad: 1 }]);
+    }
   };
 
-  // Filtrar productos por nombre y categoría
+  // Función para quitar un producto del carrito
+  const quitarDelCarrito = (id) => {
+    setCarrito(carrito.filter((item) => item.id !== id));
+  };
+
+  // Calcula la cantidad total de productos en el carrito
+  const cantidadCarrito = carrito.reduce((total, item) => total + item.cantidad, 0);
+
+  // Calcula el total a pagar - Multiplica precio x cantidad y suma todo
+  const totalCarrito = carrito.reduce(
+    (total, item) => total + item.precio * item.cantidad,
+    0
+  );
+
+  // Filtra los productos por buscador y por categoria
   const productosFiltrados = productos.filter((producto) => {
     const coincideBusqueda = producto.nombre
       .toLowerCase()
       .includes(busqueda.toLowerCase());
-
     const coincideCategoria =
-      categoriaSeleccionada === 'Todas' ||
-      producto.categoria === categoriaSeleccionada;
-
+      categoria === "Todos" || producto.categoria === categoria;
     return coincideBusqueda && coincideCategoria;
   });
 
-  // Quitar un producto del carrito
-  const quitarDelCarrito = (id) => {
-    setCarrito((carritoActual) =>
-      carritoActual.filter((producto) => producto.id !== id)
-    );
-  };
-
   return (
-    <div className="pagina">
-
-      {/* Encabezado */}
+    <div className="contenedor">
+      {/* Encabezado - Logo y botón del carrito */}
       <header className="encabezado">
-        <div>
-          <h1>Papelería DAMAE</h1>
-          <p>Todo lo que necesitas para estudiar y trabajar.</p>
-        </div>
-
+        <h1>Papelería Damae</h1>
         <button
           className="boton-carrito"
           onClick={() => setMostrarCarrito(!mostrarCarrito)}
         >
-          Mi carrito ({cantidadCarrito})
+          🛒 Carrito ({cantidadCarrito})
         </button>
       </header>
 
-      {/* Carrito de compras */}
+      {/* Buscador - Permite buscar productos por nombre */}
+      <input
+        className="buscador"
+        type="text"
+        placeholder="Buscar productos..."
+        value={busqueda}
+        onChange={(e) => setBusqueda(e.target.value)}
+      />
+
+      {/* Categorías - Filtra productos por Escolares, Oficina, Miscelánea */}
+      <div className="categorias">
+        <button onClick={() => setCategoria("Todos")}>Todos</button>
+        <button onClick={() => setCategoria("Escolares")}>Escolares</button>
+        <button onClick={() => setCategoria("Oficina")}>Oficina</button>
+        <button onClick={() => setCategoria("Miscelánea")}>Miscelánea</button>
+      </div>
+
+      {/* Lista de productos - Muestra nombre, precio y botón Añadir */}
+      <div className="lista-productos">
+        {productosFiltrados.map((producto) => (
+          <div key={producto.id} className="tarjeta">
+            <div className="imagen">{producto.imagen}</div>
+            <h3>{producto.nombre}</h3>
+            <p className="precio">${producto.precio.toLocaleString()}</p>
+            <button
+              className="boton-anadir"
+              onClick={() => agregarAlCarrito(producto)}
+            >
+              🛒 Añadir
+            </button>
+          </div>
+        ))}
+      </div>
+
+      {/* Carrito - Muestra productos seleccionados, cantidad y total a pagar */}
       {mostrarCarrito && (
-        <section className="carrito-panel">
-          <h2>Mi carrito de compras</h2>
-
+        <div className="panel-carrito">
+          <h2>Tu Carrito</h2>
           {carrito.length === 0 ? (
-            <p>Tu carrito está vacío.</p>
+            <p>Tu carrito está vacío</p>
           ) : (
-            <ul className="lista-carrito">
-              {carrito.map((producto) => (
-                <li key={producto.id}>
+            <>
+              {carrito.map((item) => (
+                <div key={item.id} className="item-carrito">
                   <span>
-                    {producto.imagen} {producto.nombre}
-                    {' '} - Cantidad: {producto.cantidad}
+                    {item.nombre} - Cantidad: {item.cantidad}
                   </span>
-
-                  <button
-                    className="boton-quitar"
-                    onClick={() => quitarDelCarrito(producto.id)}
-                  >
-                    Quitar
-                  </button>
-                </li>
-              ))}
-            </ul>
-          )}
-        </section>
-      )}
-
-      <main>
-
-        {/* Buscador */}
-        <section className="buscador">
-          <h2>Encuentra tus productos</h2>
-
-          <input
-            type="text"
-            placeholder="Buscar productos..."
-            value={busqueda}
-            onChange={(evento) => setBusqueda(evento.target.value)}
-          />
-        </section>
-
-        {/* Categorías */}
-        <section className="categorias">
-          <h2>Nuestras categorías</h2>
-
-          <div className="lista-categorias">
-
-            <button
-              className={categoriaSeleccionada === 'Todas' ? 'categoria-activa' : ''}
-              onClick={() => setCategoriaSeleccionada('Todas')}
-            >
-              Todas
-            </button>
-
-            <button
-              className={categoriaSeleccionada === 'Escolares' ? 'categoria-activa' : ''}
-              onClick={() => setCategoriaSeleccionada('Escolares')}
-            >
-              Escolares
-            </button>
-
-            <button
-              className={categoriaSeleccionada === 'Oficina' ? 'categoria-activa' : ''}
-              onClick={() => setCategoriaSeleccionada('Oficina')}
-            >
-              Oficina
-            </button>
-
-            <button
-              className={categoriaSeleccionada === 'Miscelánea' ? 'categoria-activa' : ''}
-              onClick={() => setCategoriaSeleccionada('Miscelánea')}
-            >
-              Miscelánea
-            </button>
-
-          </div>
-        </section>
-
-        {/* Productos */}
-        <section className="productos">
-          <h2>Nuestros productos</h2>
-
-          <div className="lista-productos">
-
-            {productosFiltrados.length > 0 ? (
-              productosFiltrados.map((producto) => (
-                <div className="tarjeta-producto" key={producto.id}>
-
-                  <div className="imagen-producto">
-                    {producto.imagen}
-                  </div>
-
-                  <h3>{producto.nombre}</h3>
-
-                  <p>{producto.descripcion}</p>
-
-                  <span>Precio por definir</span>
-
-                  <button
-                    className="boton-agregar"
-                    onClick={() => agregarAlCarrito(producto)}
-                  >
-                    Agregar al carrito
-                  </button>
-
+                  <span>
+                    ${(item.precio * item.cantidad).toLocaleString()}
+                  </span>
+                  <button onClick={() => quitarDelCarrito(item.id)}>❌</button>
                 </div>
-              ))
-            ) : (
-              <p>No se encontraron productos.</p>
-            )}
-
-          </div>
-        </section>
-
-      </main>
-
+              ))}
+              {/* Total - Suma de todos los productos seleccionados */}
+              <hr />
+              <h3>Total a pagar: ${totalCarrito.toLocaleString()}</h3>
+              <p>Productos en total: {cantidadCarrito}</p>
+            </>
+          )}
+        </div>
+      )}
     </div>
   );
 }
